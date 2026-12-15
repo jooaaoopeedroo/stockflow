@@ -1,0 +1,3 @@
+[lint.per-file-ignores]
+"produtos/forms.py" = ["RUF012"]
+"produtos/migrations/*.py" = ["RUF012"]

@@ -1,0 +1,82 @@
+
+{% extends 'produtos/base.html' %}
+
+{% block title %}{{ titulo }} | StockFlow{% endblock %}
+
+{% block content %}
+
+<div class="row justify-content-center">
+
+    <div class="col-lg-7">
+
+        <div class="card p-4 p-md-5">
+
+            <h2 class="fw-bold mb-2">{{ titulo }}</h2>
+
+            <p class="text-muted mb-4">
+                Preencha os campos abaixo.
+            </p>
+
+            <form method="post">
+
+                {% csrf_token %}
+
+                {% for erro in form.non_field_errors %}
+
+                    <div class="alert alert-danger">
+                        {{ erro }}
+                    </div>
+
+                {% endfor %}
+
+                {% for campo in form %}
+
+                    <div class="mb-3">
+
+                        <label for="{{ campo.id_for_label }}"
+                               class="form-label fw-semibold">
+
+                            {{ campo.label }}
+
+                            {% if campo.field.required %}
+                                <span class="text-danger">*</span>
+                            {% endif %}
+
+                        </label>
+
+                        {{ campo }}
+
+                        {% for erro in campo.errors %}
+
+                            <div class="text-danger small mt-1">
+                                {{ erro }}
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                {% endfor %}
+
+                <div class="d-flex justify-content-end gap-2 mt-4">
+
+                    <a href="{% url voltar %}"
+                       class="btn btn-outline-secondary">
+                        Cancelar
+                    </a>
+
+                    <button type="submit" class="btn btn-success">
+                        Salvar
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
