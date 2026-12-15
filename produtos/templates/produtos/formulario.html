@@ -1,26 +1,30 @@
-
 {% extends 'produtos/base.html' %}
 
 {% block title %}{{ titulo }} | StockFlow{% endblock %}
 
 {% block content %}
 
+{# Centraliza o formulário na página #}
 <div class="row justify-content-center">
 
     <div class="col-lg-7">
 
         <div class="card p-4 p-md-5">
 
+            {# O título muda dependendo da operação realizada #}
             <h2 class="fw-bold mb-2">{{ titulo }}</h2>
 
             <p class="text-muted mb-4">
                 Preencha os campos abaixo.
             </p>
 
+            {# Mesmo formulário usado para cadastro e edição #}
             <form method="post">
 
+                {# Proteção contra envio de requisições não autorizadas #}
                 {% csrf_token %}
 
+                {# Mostra os erros gerais do formulário #}
                 {% for erro in form.non_field_errors %}
 
                     <div class="alert alert-danger">
@@ -29,6 +33,7 @@
 
                 {% endfor %}
 
+                {# Percorre os campos definidos no forms.py #}
                 {% for campo in form %}
 
                     <div class="mb-3">
@@ -38,14 +43,17 @@
 
                             {{ campo.label }}
 
+                            {# Coloca um asterisco nos campos obrigatórios #}
                             {% if campo.field.required %}
                                 <span class="text-danger">*</span>
                             {% endif %}
 
                         </label>
 
+                        {# Exibe o campo do formulário #}
                         {{ campo }}
 
+                        {# Mostra o erro abaixo do campo preenchido incorretamente #}
                         {% for erro in campo.errors %}
 
                             <div class="text-danger small mt-1">
@@ -58,6 +66,7 @@
 
                 {% endfor %}
 
+                {# Botões para salvar ou voltar sem fazer alterações #}
                 <div class="d-flex justify-content-end gap-2 mt-4">
 
                     <a href="{% url voltar %}"

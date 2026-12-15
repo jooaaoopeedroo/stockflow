@@ -1,10 +1,10 @@
-
 {% extends 'produtos/base.html' %}
 
 {% block title %}Produtos | StockFlow{% endblock %}
 
 {% block content %}
 
+{# Cabeçalho da página com o botão de cadastrar produto #}
 <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
 
     <div>
@@ -21,10 +21,12 @@
 
 </div>
 
+{# Área de pesquisa e filtros dos produtos #}
 <div class="card p-4 mb-4">
 
     <form method="get" class="row g-3">
 
+        {# Campo para pesquisar um produto #}
         <div class="col-md-5">
             <input type="search"
                    name="busca"
@@ -34,6 +36,7 @@
                    value="{{ busca }}">
         </div>
 
+        {# Lista de categorias disponíveis para filtrar #}
         <div class="col-md-4">
 
             <select name="categoria"
@@ -42,6 +45,7 @@
 
                 <option value="">Todas as categorias</option>
 
+                {# Percorre as categorias cadastradas #}
                 {% for categoria in categorias %}
 
                     <option value="{{ categoria.id }}"
@@ -59,6 +63,7 @@
 
         </div>
 
+        {# Botões para aplicar ou limpar os filtros #}
         <div class="col-md-3 d-flex gap-2">
 
             <button type="submit" class="btn btn-success">
@@ -76,12 +81,14 @@
 
 </div>
 
+{# Tabela que mostra os produtos cadastrados no sistema #}
 <div class="card p-4">
 
     <div class="table-responsive">
 
         <table class="table table-hover align-middle">
 
+            {# Cabeçalho da tabela #}
             <thead>
                 <tr>
                     <th>Produto</th>
@@ -94,6 +101,7 @@
 
             <tbody>
 
+                {# Cria uma linha na tabela para cada produto #}
                 {% for produto in produtos %}
 
                     <tr>
@@ -107,10 +115,12 @@
 
                         <td>{{ produto.categoria.nome }}</td>
 
+                        {# Mostra o preço com duas casas decimais #}
                         <td>R$ {{ produto.preco|floatformat:2 }}</td>
 
                         <td>
 
+                            {# Mostra um aviso quando a quantidade chega a zero #}
                             {% if produto.quantidade == 0 %}
 
                                 <span class="badge bg-danger">
@@ -125,6 +135,7 @@
 
                         </td>
 
+                        {# Botões para editar ou excluir o produto pelo ID #}
                         <td>
                             <div class="d-flex gap-2">
 
@@ -145,6 +156,7 @@
 
                 {% empty %}
 
+                    {# Mensagem caso não tenha nenhum produto na listagem #}
                     <tr>
                         <td colspan="5"
                             class="text-center text-muted py-5">

@@ -1,18 +1,21 @@
-
+{# Utiliza a estrutura principal do base.html #}
 {% extends 'produtos/base.html' %}
 
 {% block title %}Início | StockFlow{% endblock %}
 
 {% block content %}
 
+{# Título e mensagem de boas-vindas do sistema #}
 <h1 class="fw-bold">Visão geral</h1>
 
 <p class="text-muted mb-4">
     Bem-vindo ao StockFlow, seu sistema de gerenciamento de estoque.
 </p>
 
+{# Cards que mostram os totais do estoque #}
 <div class="row g-4 mb-5">
 
+    {# Mostra a quantidade de produtos cadastrados #}
     <div class="col-md-4">
         <div class="card p-4 h-100">
             <h6 class="text-muted">Produtos cadastrados</h6>
@@ -20,6 +23,7 @@
         </div>
     </div>
 
+    {# Mostra o total de categorias cadastradas #}
     <div class="col-md-4">
         <div class="card p-4 h-100">
             <h6 class="text-muted">Categorias cadastradas</h6>
@@ -27,6 +31,7 @@
         </div>
     </div>
 
+    {# Mostra a soma das quantidades de todos os produtos #}
     <div class="col-md-4">
         <div class="card p-4 h-100">
             <h6 class="text-muted">Unidades em estoque</h6>
@@ -36,10 +41,12 @@
 
 </div>
 
+{# Atalhos para acessar as principais páginas do sistema #}
 <h4 class="fw-bold mb-3">Acesso rápido</h4>
 
 <div class="row g-4">
 
+    {# Card com acesso à página de produtos #}
     <div class="col-md-6">
         <div class="card p-4 h-100">
 
@@ -59,6 +66,7 @@
         </div>
     </div>
 
+    {# Card com acesso à página de categorias #}
     <div class="col-md-6">
         <div class="card p-4 h-100">
 

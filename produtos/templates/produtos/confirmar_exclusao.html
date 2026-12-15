@@ -1,10 +1,10 @@
-
 {% extends 'produtos/base.html' %}
 
 {% block title %}{{ titulo }} | StockFlow{% endblock %}
 
 {% block content %}
 
+{# Centraliza a tela de confirmação de exclusão #}
 <div class="row justify-content-center">
 
     <div class="col-md-7">
@@ -15,26 +15,32 @@
                 {{ titulo }}
             </h2>
 
+            {# Mostra o nome do produto ou categoria que será excluído #}
             <p>
                 Tem certeza de que deseja excluir
                 <strong>{{ objeto }}</strong>?
             </p>
 
+            {# Aviso para evitar exclusões por engano #}
             <div class="alert alert-warning">
                 Esta ação não poderá ser desfeita.
             </div>
 
+            {# A exclusão só acontece após o envio do formulário #}
             <form method="post">
 
+                {# Proteção CSRF do Django #}
                 {% csrf_token %}
 
                 <div class="d-flex justify-content-end gap-2 mt-4">
 
+                    {# Volta para a listagem sem excluir nada #}
                     <a href="{% url voltar %}"
                        class="btn btn-outline-secondary">
                         Cancelar
                     </a>
 
+                    {# Confirma a exclusão do registro #}
                     <button type="submit" class="btn btn-danger">
                         Confirmar exclusão
                     </button>
